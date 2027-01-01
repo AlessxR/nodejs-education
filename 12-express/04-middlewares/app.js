@@ -9,6 +9,12 @@ const logger = (req, res, next) => {
 
 app.use(logger); // Apply the logger middleware to all routes
 app.use(express.json()); // Middleware to parse JSON request bodies automatically
+app.use(express.urlencoded({ extended: true })); // Middleware to parse URL-encoded request bodies automatically
+app.use((req, res, next) => {
+    console.log(req.body);
+    console.log(req.headers["content-type"]);
+    next();
+});
 
 app.use((req, res, next) => {
     console.log(req.body);
